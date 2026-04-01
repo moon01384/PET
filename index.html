@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智宠星 · 毛球守护 | AI智能宠物项圈 - 3D产品展示</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #7C3AED;
+    --primary-light: #A78BFA;
+    --accent: #06B6D4;
+    --accent2: #F59E0B;
+    --dark: #0F0A1A;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.1);
+    --text: #E2E8F0;
+    --text-muted: #94A3B8;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 48px;
+    background: rgba(15,10,26,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-size: 1.4rem; font-weight: 700; background: linear-gradient(135deg,#A78BFA,#06B6D4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--primary-light); }
+  .nav-btn { background: linear-gradient(135deg,#7C3AED,#06B6D4); border: none; color: #fff; padding: 10px 24px; border-radius: 24px; cursor: pointer; font-size: .9rem; transition: opacity .2s; }
+  .nav-btn:hover { opacity: .85; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 100px 80px 60px;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(124,58,237,.15) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 20% 80%, rgba(6,182,212,.1) 0%, transparent 60%);
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(124,58,237,.2); border: 1px solid rgba(124,58,237,.4); color: var(--primary-light); padding: 6px 16px; border-radius: 20px; font-size: .8rem; margin-bottom: 24px; }
+  .hero h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+  .hero h1 span { background: linear-gradient(135deg,#A78BFA,#06B6D4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { font-size: 1.1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 36px; max-width: 480px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: linear-gradient(135deg,#7C3AED,#06B6D4); border: none; color: #fff; padding: 14px 32px; border-radius: 30px; cursor: pointer; font-size: 1rem; font-weight: 600; transition: transform .2s, box-shadow .2s; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(124,58,237,.4); }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 14px 32px; border-radius: 30px; cursor: pointer; font-size: 1rem; transition: border-color .2s, background .2s; }
+  .btn-outline:hover { border-color: var(--primary-light); background: rgba(124,58,237,.1); }
+  .stats { display: flex; gap: 32px; margin-top: 40px; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg,#A78BFA,#06B6D4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .stat-label { font-size: .75rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── 3D CANVAS ── */
+  .hero-3d { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+  #collar-canvas {
+    width: 100%; max-width: 520px;
+    height: 520px;
+    border-radius: 24px;
+    background: radial-gradient(ellipse at center, rgba(124,58,237,.12) 0%, rgba(15,10,26,0.6) 70%);
+    border: 1px solid var(--border);
+    cursor: grab;
+  }
+  #collar-canvas:active { cursor: grabbing; }
+  .canvas-controls { display: flex; gap: 10px; margin-top: 16px; }
+  .ctrl-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 18px; border-radius: 20px; cursor: pointer; font-size: .8rem;
+    transition: all .2s;
+  }
+  .ctrl-btn.active, .ctrl-btn:hover { background: rgba(124,58,237,.3); border-color: var(--primary-light); }
+  .canvas-hint { font-size: .75rem; color: var(--text-muted); margin-top: 8px; text-align: center; }
+
+  /* ── MATERIAL SECTION ── */
+  .section { padding: 80px 80px; }
+  .section-title { text-align: center; margin-bottom: 60px; }
+  .section-title h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
+  .section-title h2 span { background: linear-gradient(135deg,#A78BFA,#06B6D4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .section-title p { color: var(--text-muted); font-size: 1rem; }
+
+  .material-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;
+  }
+  .material-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 28px; transition: all .3s; position: relative; overflow: hidden;
+  }
+  .material-card::before {
+    content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .3s;
+    background: linear-gradient(135deg, rgba(124,58,237,.1), rgba(6,182,212,.05));
+  }
+  .material-card:hover::before { opacity: 1; }
+  .material-card:hover { border-color: rgba(124,58,237,.4); transform: translateY(-4px); }
+  .mat-icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .mat-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--primary-light); }
+  .mat-desc { font-size: .85rem; color: var(--text-muted); line-height: 1.6; }
+  .mat-spec { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .mat-tag { background: rgba(124,58,237,.15); border: 1px solid rgba(124,58,237,.3); color: var(--primary-light); padding: 3px 10px; border-radius: 10px; font-size: .72rem; }
+
+  /* ── FEATURES ── */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .feature-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 32px; cursor: pointer; transition: all .3s; position: relative; overflow: hidden;
+  }
+  .feature-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #7C3AED, #06B6D4); transform: scaleX(0); transition: transform .3s;
+  }
+  .feature-card:hover::after { transform: scaleX(1); }
+  .feature-card:hover { border-color: rgba(124,58,237,.4); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(124,58,237,.1); }
+  .feat-icon { font-size: 2.4rem; margin-bottom: 16px; }
+  .feat-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+  .feat-desc { font-size: .88rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 16px; }
+  .feat-demo { background: rgba(0,0,0,.3); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-family: 'Consolas', monospace; font-size: .78rem; color: #7DD3FC; line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+  .feature-card:hover .feat-demo { max-height: 200px; }
+  .feat-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .feat-tag { background: rgba(6,182,212,.1); border: 1px solid rgba(6,182,212,.3); color: #67E8F9; padding: 3px 10px; border-radius: 10px; font-size: .72rem; }
+
+  /* ── CODE PANEL ── */
+  .code-section { padding: 80px; background: rgba(0,0,0,.2); }
+  .code-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .code-tab {
+    background: var(--card); border: 1px solid var(--border); color: var(--text-muted);
+    padding: 10px 22px; border-radius: 12px; cursor: pointer; font-size: .85rem; transition: all .2s;
+  }
+  .code-tab.active { background: rgba(124,58,237,.3); border-color: var(--primary-light); color: var(--primary-light); font-weight: 600; }
+  .code-block {
+    background: #0D1117; border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px; overflow-x: auto; position: relative;
+  }
+  .code-block pre { font-family: 'Consolas', 'Monaco', monospace; font-size: .82rem; line-height: 1.75; color: #E2E8F0; white-space: pre; }
+  .copy-btn {
+    position: absolute; top: 16px; right: 16px;
+    background: rgba(124,58,237,.3); border: 1px solid var(--primary-light); color: var(--primary-light);
+    padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: .75rem; transition: all .2s;
+  }
+  .copy-btn:hover { background: rgba(124,58,237,.5); }
+
+  /* syntax colors */
+  .kw { color: #FF7B72; }
+  .fn { color: #D2A8FF; }
+  .str { color: #A5D6FF; }
+  .num { color: #79C0FF; }
+  .cm { color: #8B949E; font-style: italic; }
+  .cls { color: #FFA657; }
+  .prop { color: #7EE787; }
+
+  /* ── PRICING ── */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .pricing-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+    padding: 36px; text-align: center; transition: all .3s; position: relative;
+  }
+  .pricing-card.featured {
+    background: linear-gradient(135deg, rgba(124,58,237,.15), rgba(6,182,212,.08));
+    border-color: var(--primary);
+    transform: scale(1.05);
+  }
+  .popular-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(135deg,#7C3AED,#06B6D4); color: #fff;
+    padding: 4px 18px; border-radius: 12px; font-size: .75rem; font-weight: 700;
+  }
+  .pricing-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--primary-light); }
+  .pricing-price { font-size: 2.8rem; font-weight: 900; margin: 16px 0 8px; }
+  .pricing-price span { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+  .pricing-features { list-style: none; text-align: left; margin: 20px 0 28px; space-y: 8px; }
+  .pricing-features li { padding: 7px 0; font-size: .88rem; color: var(--text-muted); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+  .pricing-features li .check { color: #4ADE80; }
+  .pricing-features li .cross { color: #F87171; }
+  .pricing-btn { width: 100%; padding: 12px; border-radius: 16px; border: none; cursor: pointer; font-size: .95rem; font-weight: 600; transition: all .2s; }
+  .pricing-btn.primary { background: linear-gradient(135deg,#7C3AED,#06B6D4); color: #fff; }
+  .pricing-btn.outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .pricing-btn:hover { opacity: .85; transform: translateY(-1px); }
+
+  /* ── DEMO TERMINAL ── */
+  .demo-section { padding: 80px; }
+  .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .terminal {
+    background: #0D1117; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  }
+  .terminal-header { background: #161B22; padding: 12px 16px; display: flex; align-items: center; gap: 8px; }
+  .term-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .term-dot.red { background: #F87171; }
+  .term-dot.yellow { background: #FCD34D; }
+  .term-dot.green { background: #4ADE80; }
+  .term-title { margin-left: 8px; font-size: .8rem; color: var(--text-muted); }
+  .terminal-body { padding: 20px; font-family: 'Consolas', monospace; font-size: .82rem; line-height: 1.8; min-height: 280px; }
+  .term-line { display: flex; gap: 8px; }
+  .term-prompt { color: #7C3AED; }
+  .term-cmd { color: #E2E8F0; }
+  .term-output { color: #7DD3FC; padding-left: 16px; }
+  .term-success { color: #4ADE80; padding-left: 16px; }
+  .term-warn { color: #FCD34D; padding-left: 16px; }
+  .term-cursor { display: inline-block; width: 8px; height: 14px; background: var(--primary-light); animation: blink 1s step-end infinite; vertical-align: middle; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .demo-controls { display: flex; flex-direction: column; gap: 16px; }
+  .demo-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    padding: 16px 20px; border-radius: 14px; cursor: pointer; text-align: left;
+    transition: all .2s; display: flex; align-items: center; gap: 14px;
+  }
+  .demo-btn:hover { border-color: var(--primary-light); background: rgba(124,58,237,.1); }
+  .demo-btn.running { border-color: var(--accent); background: rgba(6,182,212,.1); }
+  .demo-btn-icon { font-size: 1.6rem; }
+  .demo-btn-text { flex: 1; }
+  .demo-btn-title { font-weight: 600; font-size: .9rem; }
+  .demo-btn-desc { font-size: .78rem; color: var(--text-muted); margin-top: 2px; }
+  .demo-status { display: inline-flex; align-items: center; gap: 4px; font-size: .72rem; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .status-dot.green { background: #4ADE80; animation: pulse-dot 2s infinite; }
+  .status-dot.blue { background: #60A5FA; }
+  @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 80px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--text-muted); font-size: .85rem;
+  }
+  .footer-logo { font-size: 1.2rem; font-weight: 700; background: linear-gradient(135deg,#A78BFA,#06B6D4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 40px; }
+    .section, .code-section, .demo-section { padding: 60px 24px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-card.featured { transform: none; }
+    .demo-grid { grid-template-columns: 1fr; }
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">🐾 智宠星</div>
+  <ul class="nav-links">
+    <li><a href="#features">功能</a></li>
+    <li><a href="#materials">材质</a></li>
+    <li><a href="#code">代码</a></li>
+    <li><a href="#pricing">定价</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">立即购买</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="badge">🌟 全球首款 AI 宠物语言翻译项圈</div>
+    <h1>懂它，才能<br><span>真正爱它</span></h1>
+    <p>智宠星 · 毛球守护，集 GPS 定位、全天健康监测、AI 宠物语言翻译、宠物视角拍照与卫星通话于一体，守护你的毛孩子每一刻。</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">体验功能演示</button>
+      <button class="btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">了解更多</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">100K+</div><div class="stat-label">全球用户</div></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">用户好评</div></div>
+      <div class="stat"><div class="stat-num">85%</div><div class="stat-label">翻译准确率</div></div>
+      <div class="stat"><div class="stat-num">7天</div><div class="stat-label">超长续航</div></div>
+    </div>
+  </div>
+
+  <div class="hero-3d">
+    <canvas id="collar-canvas"></canvas>
+    <div class="canvas-controls">
+      <button class="ctrl-btn active" id="btn-rotate" onclick="setMode('rotate')">🔄 旋转</button>
+      <button class="ctrl-btn" id="btn-explode" onclick="toggleExplode()">💥 爆炸图</button>
+      <button class="ctrl-btn" id="btn-wire" onclick="toggleWireframe()">🕸 线框</button>
+      <button class="ctrl-btn" id="btn-xray" onclick="toggleXray()">🔬 透视</button>
+    </div>
+    <p class="canvas-hint">拖拽旋转 · 滚轮缩放 · 点击切换视图</p>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section class="section" id="materials">
+  <div class="section-title">
+    <h2>产品 <span>材质规格</span></h2>
+    <p>精选工业级材料，IPX7防水认证，陪伴每一次冒险</p>
+  </div>
+  <div class="material-grid">
+    <div class="material-card">
+      <div class="mat-icon">🔵</div>
+      <div class="mat-name">医用级硅胶主体</div>
+      <div class="mat-desc">采用 FDA 认证医用级硅胶，柔软亲肤，防过敏设计，适合长期佩戴。表面哑光处理，防指纹、耐刮擦。</div>
+      <div class="mat-spec">
+        <span class="mat-tag">Shore A 40°</span>
+        <span class="mat-tag">FDA认证</span>
+        <span class="mat-tag">防过敏</span>
+        <span class="mat-tag">-40°C~120°C</span>
+      </div>
+    </div>
+    <div class="material-card">
+      <div class="mat-icon">⚙️</div>
+      <div class="mat-name">6061铝合金外壳</div>
+      <div class="mat-desc">航空级 6061-T6 铝合金主机外壳，CNC 精密加工，阳极氧化处理。轻量坚固，整机重量仅 42g。</div>
+      <div class="mat-spec">
+        <span class="mat-tag">6061-T6铝合金</span>
+        <span class="mat-tag">CNC加工</span>
+        <span class="mat-tag">阳极氧化</span>
+        <span class="mat-tag">42g超轻</span>
+      </div>
+    </div>
+    <div class="material-card">
+      <div class="mat-icon">💎</div>
+      <div class="mat-name">蓝宝石镜头玻璃</div>
+      <div class="mat-desc">摄像头采用人工蓝宝石玻璃镜片，莫氏硬度9级，极度耐刮擦。AR镀膜增透，透光率 ≥ 99%。</div>
+      <div class="mat-spec">
+        <span class="mat-tag">莫氏9级</span>
+        <span class="mat-tag">AR镀膜</span>
+        <span class="mat-tag">透光率≥99%</span>
+        <span class="mat-tag">防水防尘</span>
+      </div>
+    </div>
+    <div class="material-card">
+      <div class="mat-icon">🟤</div>
+      <div class="mat-name">尼龙编织表带</div>
+      <div class="mat-desc">高强度尼龙编织带，抗拉强度 ≥ 800N，防霉抗菌处理。快拆扣设计，支持 25~65cm 无级调节。</div>
+      <div class="mat-spec">
+        <span class="mat-tag">抗拉≥800N</span>
+        <span class="mat-tag">抗菌防霉</span>
+        <span class="mat-tag">快拆设计</span>
+        <span class="mat-tag">无级调节</span>
+      </div>
+    </div>
+    <div class="material-card">
+      <div class="mat-icon">🔋</div>
+      <div class="mat-name">固态锂聚合物电池</div>
+      <div class="mat-desc">容量 1200mAh 固态锂聚合物电池，超薄柔性封装，过充过放三重保护。支持 15W 无线快充。</div>
+      <div class="mat-spec">
+        <span class="mat-tag">1200mAh</span>
+        <span class="mat-tag">固态电池</span>
+        <span class="mat-tag">15W无线充</span>
+        <span class="mat-tag">三重保护</span>
+      </div>
+    </div>
+    <div class="material-card">
+      <div class="mat-icon">🟢</div>
+      <div class="mat-name">FR4 高频 PCB</div>
+      <div class="mat-desc">8层高频 PCB 主板，Rogers 4350B 介质基材，支持毫米波信号传输。IPX7 整机防水，三防纳米涂层。</div>
+      <div class="mat-spec">
+        <span class="mat-tag">8层PCB</span>
+        <span class="mat-tag">Rogers 4350B</span>
+        <span class="mat-tag">IPX7防水</span>
+        <span class="mat-tag">三防涂层</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features" style="background:rgba(0,0,0,.15);">
+  <div class="section-title">
+    <h2>六大 <span>核心功能</span></h2>
+    <p>悬停卡片，查看功能实现代码片段</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feat-icon">📍</div>
+      <div class="feat-title">GPS + 北斗双模定位</div>
+      <div class="feat-desc">精准实时定位，电子围栏走失预警，支持全球定位覆盖，误差 < 3 米。</div>
+      <div class="feat-tags">
+        <span class="feat-tag">GPS</span><span class="feat-tag">北斗BDS</span><span class="feat-tag">电子围栏</span>
+      </div>
+      <div class="feat-demo">
+<span class="kw">async</span> <span class="fn">getLocation</span>() {
+  <span class="kw">const</span> gps = <span class="kw">await</span> GPS.<span class="fn">read</span>();
+  <span class="kw">const</span> bds = <span class="kw">await</span> BDS.<span class="fn">read</span>();
+  <span class="kw">return</span> <span class="fn">fusePosition</span>(gps, bds);
+}</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">💓</div>
+      <div class="feat-title">全天健康监测</div>
+      <div class="feat-desc">24小时连续监测心率、体温、睡眠与运动量，AI 建立健康基线，异常预警。</div>
+      <div class="feat-tags">
+        <span class="feat-tag">心率监测</span><span class="feat-tag">体温传感</span><span class="feat-tag">AI分析</span>
+      </div>
+      <div class="feat-demo">
+<span class="kw">const</span> health = <span class="kw">new</span> <span class="cls">HealthMonitor</span>({
+  <span class="prop">interval</span>: <span class="num">30</span>,
+  <span class="prop">sensors</span>: [<span class="str">'HR'</span>, <span class="str">'TEMP'</span>]
+});
+health.<span class="fn">on</span>(<span class="str">'alert'</span>, <span class="fn">notify</span>);</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">📸</div>
+      <div class="feat-title">宠物视角拍照</div>
+      <div class="feat-desc">超广角摄像头，APP 远程触发，自动美化，生成宠物日常影像记录，云端备份。</div>
+      <div class="feat-tags">
+        <span class="feat-tag">超广角</span><span class="feat-tag">远程触发</span><span class="feat-tag">云存储</span>
+      </div>
+      <div class="feat-demo">
+camera.<span class="fn">capture</span>({
+  <span class="prop">mode</span>: <span class="str">'wide'</span>,
+  <span class="prop">enhance</span>: <span class="kw">true</span>,
+  <span class="prop">upload</span>: <span class="str">'cloud'</span>
+}).<span class="fn">then</span>(url => <span class="fn">share</span>(url));</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">🤖</div>
+      <div class="feat-title">AI 宠物语言翻译</div>
+      <div class="feat-desc">基于 500万+ 真实样本训练，通义千问大模型驱动，1秒内翻译，准确率 85%。</div>
+      <div class="feat-tags">
+        <span class="feat-tag">通义千问</span><span class="feat-tag">NLP</span><span class="feat-tag">声纹识别</span>
+      </div>
+      <div class="feat-demo">
+<span class="kw">const</span> result = <span class="kw">await</span> AI.<span class="fn">translate</span>({
+  <span class="prop">audio</span>: micBuffer,
+  <span class="prop">model</span>: <span class="str">'qwen-pet-v3'</span>,
+  <span class="prop">lang</span>: <span class="str">'zh'</span>
+});
+<span class="cm">// → { emotion: '好奇', text: '我想出去玩' }</span></div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">📱</div>
+      <div class="feat-title">智能 APP 生态</div>
+      <div class="feat-desc">iOS / Android 双端支持，多宠物管理，健康日报，翻译日志，社区分享功能。</div>
+      <div class="feat-tags">
+        <span class="feat-tag">iOS</span><span class="feat-tag">Android</span><span class="feat-tag">多宠管理</span>
+      </div>
+      <div class="feat-demo">
+<span class="cls">PetApp</span>.<span class="fn">init</span>({
+  <span class="prop">pets</span>: [<span class="str">'Luna'</span>, <span class="str">'Max'</span>],
+  <span class="prop">notifications</span>: <span class="kw">true</span>,
+  <span class="prop">sync</span>: <span class="str">'realtime'</span>
+});</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">🛰️</div>
+      <div class="feat-title">LEO 卫星实时通话</div>
+      <div class="feat-desc">接入低轨卫星网络，全球无盲区双向通话，即使无地面信号也能保持联络。</div>
+      <div class="feat-tags">
+        <span class="feat-tag">LEO卫星</span><span class="feat-tag">全球覆盖</span><span class="feat-tag">双向通话</span>
+      </div>
+      <div class="feat-demo">
+<span class="kw">const</span> sat = <span class="kw">new</span> <span class="cls">SatelliteLink</span>();
+<span class="kw">await</span> sat.<span class="fn">connect</span>({ <span class="prop">mode</span>: <span class="str">'LEO'</span> });
+sat.<span class="fn">call</span>(ownerPhone);</div>
+    </div>
+  </div>
+</section>
+
+<!-- CODE SECTION -->
+<section class="code-section" id="code">
+  <div class="section-title">
+    <h2>完整 <span>功能代码</span></h2>
+    <p>生产级 TypeScript / Python 实现，可直接集成</p>
+  </div>
+  <div class="code-tabs">
+    <button class="code-tab active" onclick="showCode('gps')">📍 GPS定位</button>
+    <button class="code-tab" onclick="showCode('health')">💓 健康监测</button>
+    <button class="code-tab" onclick="showCode('ai')">🤖 AI翻译</button>
+    <button class="code-tab" onclick="showCode('camera')">📸 拍照</button>
+    <button class="code-tab" onclick="showCode('satellite')">🛰️ 卫星通话</button>
+    <button class="code-tab" onclick="showCode('app')">📱 APP SDK</button>
+  </div>
+  <div class="code-block">
+    <button class="copy-btn" onclick="copyCode()">复制代码</button>
+    <pre id="code-display"></pre>
+  </div>
+</section>
+
+<!-- DEMO TERMINAL -->
+<section class="demo-section" id="demo">
+  <div class="section-title">
+    <h2>功能 <span>实时演示</span></h2>
+    <p>点击按钮模拟设备运行输出</p>
+  </div>
+  <div class="demo-grid">
+    <div class="terminal">
+      <div class="terminal-header">
+        <span class="term-dot red"></span>
+        <span class="term-dot yellow"></span>
+        <span class="term-dot green"></span>
+        <span class="term-title">智宠星设备控制台 — collar-device-001</span>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="term-line"><span class="term-prompt">$</span><span class="term-cmd"> 智宠星 OS v3.2.1 已启动</span></div>
+        <div class="term-success">  ✓ 设备初始化完成 · SN: ZCS-2026-XXXX</div>
+        <div class="term-success">  ✓ 传感器阵列就绪</div>
+        <div class="term-success">  ✓ 蓝牙/WiFi/GPS 模块在线</div>
+        <div class="term-line"><span class="term-prompt">$</span><span class="term-cmd"> 等待指令...</span><span class="term-cursor"></span></div>
+      </div>
+    </div>
+    <div class="demo-controls">
+      <button class="demo-btn" onclick="runDemo('gps')">
+        <span class="demo-btn-icon">📍</span>
+        <div class="demo-btn-text">
+          <div class="demo-btn-title">启动 GPS 定位</div>
+          <div class="demo-btn-desc">获取实时坐标 · 检测电子围栏状态</div>
+        </div>
+        <div class="demo-status"><span class="status-dot green"></span> 在线</div>
+      </button>
+      <button class="demo-btn" onclick="runDemo('health')">
+        <span class="demo-btn-icon">💓</span>
+        <div class="demo-btn-text">
+          <div class="demo-btn-title">读取健康数据</div>
+          <div class="demo-btn-desc">心率 · 体温 · 运动量 · 睡眠分析</div>
+        </div>
+        <div class="demo-status"><span class="status-dot green"></span> 监测中</div>
+      </button>
+      <button class="demo-btn" onclick="runDemo('translate')">
+        <span class="demo-btn-icon">🤖</span>
+        <div class="demo-btn-text">
+          <div class="demo-btn-title">AI 语言翻译</div>
+          <div class="demo-btn-desc">模拟宠物叫声分析 · 情绪识别</div>
+        </div>
+        <div class="demo-status"><span class="status-dot blue"></span> 待机</div>
+      </button>
+      <button class="demo-btn" onclick="runDemo('camera')">
+        <span class="demo-btn-icon">📸</span>
+        <div class="demo-btn-text">
+          <div class="demo-btn-title">远程触发拍照</div>
+          <div class="demo-btn-desc">超广角拍摄 · 云端同步</div>
+        </div>
+        <div class="demo-status"><span class="status-dot blue"></span> 待机</div>
+      </button>
+      <button class="demo-btn" onclick="runDemo('satellite')">
+        <span class="demo-btn-icon">🛰️</span>
+        <div class="demo-btn-text">
+          <div class="demo-btn-title">卫星链路测试</div>
+          <div class="demo-btn-desc">LEO 卫星连接 · 信号强度检测</div>
+        </div>
+        <div class="demo-status"><span class="status-dot green"></span> 已连接</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-title">
+    <h2>选择你的 <span>守护方案</span></h2>
+    <p>7天免费试用 · 30天无理由退换</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-name">标准版</div>
+      <div class="pricing-price">¥899<span>/台</span></div>
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> GPS + 北斗双模定位</li>
+        <li><span class="check">✓</span> 心率·体温基础监测</li>
+        <li><span class="check">✓</span> 电子围栏走失预警</li>
+        <li><span class="check">✓</span> APP 基础功能</li>
+        <li><span class="check">✓</span> 7天超长续航</li>
+        <li><span class="cross">✗</span> 摄像拍照</li>
+        <li><span class="cross">✗</span> AI 语言翻译</li>
+        <li><span class="cross">✗</span> 卫星通信</li>
+      </ul>
+      <button class="pricing-btn outline" onclick="alert('标准版已加入购物车！')">立即购买</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="popular-badge">🔥 热销</div>
+      <div class="pricing-name">旗舰版</div>
+      <div class="pricing-price">¥1,299<span>/台</span></div>
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> 标准版全部功能</li>
+        <li><span class="check">✓</span> 超广角摄像拍照</li>
+        <li><span class="check">✓</span> AI 宠物语言翻译</li>
+        <li><span class="check">✓</span> 免费订阅服务 1年</li>
+        <li><span class="check">✓</span> APP 完整功能</li>
+        <li><span class="check">✓</span> 健康 AI 分析报告</li>
+        <li><span class="cross">✗</span> 卫星通信</li>
+      </ul>
+      <button class="pricing-btn primary" onclick="alert('旗舰版已加入购物车！')">立即购买</button>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-name">卫星版</div>
+      <div class="pricing-price">¥1,799<span>/台</span></div>
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> 旗舰版全部功能</li>
+        <li><span class="check">✓</span> LEO 卫星全域定位</li>
+        <li><span class="check">✓</span> 双向卫星通话</li>
+        <li><span class="check">✓</span> 全球无盲区覆盖</li>
+        <li><span class="check">✓</span> 免费订阅服务 2年</li>
+        <li><span class="check">✓</span> 优先客服支持</li>
+      </ul>
+      <button class="pricing-btn outline" onclick="alert('卫星版已加入购物车！')">立即购买</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🐾 智宠星 · 毛球守护</div>
+  <div>© 2026 智宠星科技 · IPX7防水 · IPX7 Waterproof</div>
+  <div>AI驱动 · 卫星互联 · 守护每一刻</div>
+</footer>
+
+<!-- THREE.JS -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+// ══════════════════════════════════════════════
+//  3D 宠物项圈渲染引擎
+// ══════════════════════════════════════════════
+const canvas = document.getElementById('collar-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+camera.position.set(0, 1.2, 5.5);
+camera.lookAt(0, 0, 0);
+
+// ── 灯光系统 ──
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+scene.add(ambientLight);
+
+const keyLight = new THREE.DirectionalLight(0xA78BFA, 2.5);
+keyLight.position.set(5, 8, 5);
+keyLight.castShadow = true;
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0x06B6D4, 1.2);
+fillLight.position.set(-5, 3, -3);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0xffffff, 0.8);
+rimLight.position.set(0, -5, -5);
+scene.add(rimLight);
+
+const pointLight1 = new THREE.PointLight(0x7C3AED, 3, 8);
+pointLight1.position.set(2, 2, 3);
+scene.add(pointLight1);
+
+// ── 材质定义 ──
+const siliconeBlack = new THREE.MeshStandardMaterial({
+  color: 0x1a1a2e, roughness: 0.7, metalness: 0.05,
+  envMapIntensity: 0.8
+});
+const siliconeDeep = new THREE.MeshStandardMaterial({
+  color: 0x16213e, roughness: 0.65, metalness: 0.0
+});
+const aluminumMat = new THREE.MeshStandardMaterial({
+  color: 0x8B8FA8, roughness: 0.15, metalness: 0.95,
+  envMapIntensity: 1.5
+});
+const aluminumGold = new THREE.MeshStandardMaterial({
+  color: 0xC9A84C, roughness: 0.1, metalness: 1.0
+});
+const glassMat = new THREE.MeshStandardMaterial({
+  color: 0x4FC3F7, roughness: 0.0, metalness: 0.1,
+  transparent: true, opacity: 0.85, envMapIntensity: 2.0
+});
+const pcbMat = new THREE.MeshStandardMaterial({
+  color: 0x1B5E20, roughness: 0.6, metalness: 0.3
+});
+const ledGreen = new THREE.MeshStandardMaterial({
+  color: 0x00FF88, roughness: 0.2, metalness: 0.1,
+  emissive: 0x00FF88, emissiveIntensity: 0.8
+});
+const ledBlue = new THREE.MeshStandardMaterial({
+  color: 0x00BFFF, roughness: 0.2, metalness: 0.1,
+  emissive: 0x00BFFF, emissiveIntensity: 0.6
+});
+const rubberMat = new THREE.MeshStandardMaterial({
+  color: 0x7C3AED, roughness: 0.9, metalness: 0.0
+});
+const nylonMat = new THREE.MeshStandardMaterial({
+  color: 0x2D1B69, roughness: 0.85, metalness: 0.05
+});
+
+// ── 项圈主体（弯曲带状）──
+function createCollarBand() {
+  const group = new THREE.Group();
+  const segments = 80;
+  const radius = 2.0;
+  const bandW = 0.35;
+  const bandH = 0.18;
+
+  for (let i = 0; i < segments; i++) {
+    const angle = (i / segments) * Math.PI * 2;
+    const nextAngle = ((i + 1) / segments) * Math.PI * 2;
+    const midAngle = (angle + nextAngle) / 2;
+
+    const x = Math.cos(midAngle) * radius;
+    const z = Math.sin(midAngle) * radius;
+
+    const geo = new THREE.BoxGeometry(bandW, bandH, (2 * Math.PI * radius) / segments + 0.02);
+    const mat = i % 8 < 4 ? nylonMat : siliconeDeep;
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(x, 0, z);
+    mesh.rotation.y = -midAngle;
+    mesh.castShadow = true;
+    group.add(mesh);
+  }
+  return group;
+}
+
+// ── 主机模块 ──
+function createMainModule() {
+  const group = new THREE.Group();
+
+  // 外壳
+  const shellGeo = new THREE.BoxGeometry(1.2, 0.55, 0.75);
+  const shell = new THREE.Mesh(shellGeo, aluminumMat);
+  shell.castShadow = true;
+  group.add(shell);
+
+  // 顶部面板
+  const topGeo = new THREE.BoxGeometry(1.18, 0.04, 0.73);
+  const top = new THREE.Mesh(topGeo, aluminumGold);
+  top.position.y = 0.275;
+  group.add(top);
+
+  // 摄像头凸台
+  const camBaseGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.08, 24);
+  const camBase = new THREE.Mesh(camBaseGeo, aluminumMat);
+  camBase.position.set(-0.32, 0.31, 0.1);
+  group.add(camBase);
+
+  // 镜头玻璃
+  const lensGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.06, 24);
+  const lens = new THREE.Mesh(lensGeo, glassMat);
+  lens.position.set(-0.32, 0.36, 0.1);
+  group.add(lens);
+
+  // 镜头内圈
+  const innerGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.04, 24);
+  const inner = new THREE.Mesh(innerGeo, new THREE.MeshStandardMaterial({ color: 0x000510, roughness: 0.9 }));
+  inner.position.set(-0.32, 0.38, 0.1);
+  group.add(inner);
+
+  // LED 灯条
+  for (let i = 0; i < 5; i++) {
+    const ledGeo = new THREE.BoxGeometry(0.04, 0.02, 0.05);
+    const led = new THREE.Mesh(ledGeo, i % 2 === 0 ? ledGreen : ledBlue);
+    led.position.set(0.3 + i * 0.08, 0.29, 0.25);
+    group.add(led);
+  }
+
+  // GPS 天线穹顶
+  const antGeo = new THREE.SphereGeometry(0.1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+  const ant = new THREE.Mesh(antGeo, rubberMat);
+  ant.position.set(0.42, 0.32, -0.15);
+  group.add(ant);
+
+  // 充电口
+  const portGeo = new THREE.BoxGeometry(0.25, 0.06, 0.03);
+  const port = new THREE.Mesh(portGeo, siliconeBlack);
+  port.position.set(0, -0.28, 0.38);
+  port.rotation.x = Math.PI / 2;
+  group.add(port);
+
+  // 侧面纹理线
+  for (let i = 0; i < 4; i++) {
+    const lineGeo = new THREE.BoxGeometry(0.01, 0.42, 0.65);
+    const line = new THREE.Mesh(lineGeo, siliconeBlack);
+    line.position.set(-0.45 + i * 0.3, 0, 0);
+    group.add(line);
+  }
+
+  // PCB 内部（透视模式用）
+  const pcbGeo = new THREE.BoxGeometry(1.0, 0.02, 0.6);
+  const pcb = new THREE.Mesh(pcbGeo, pcbMat);
+  pcb.position.y = -0.05;
+  pcb.userData.isInternal = true;
+  group.add(pcb);
+
+  // 卫星天线板
+  const satGeo = new THREE.BoxGeometry(0.35, 0.02, 0.25);
+  const sat = new THREE.Mesh(satGeo, aluminumMat);
+  sat.position.set(0.35, 0.3, -0.22);
+  sat.rotation.z = 0.3;
+  group.add(sat);
+
+  return group;
+}
+
+// ── 扣环 ──
+function createBuckle() {
+  const group = new THREE.Group();
+  const outerGeo = new THREE.TorusGeometry(0.2, 0.04, 12, 32, Math.PI);
+  const outer = new THREE.Mesh(outerGeo, aluminumMat);
+  outer.rotation.z = Math.PI / 2;
+  group.add(outer);
+
+  const pinGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.42, 12);
+  const pin = new THREE.Mesh(pinGeo, aluminumGold);
+  pin.rotation.z = Math.PI / 2;
+  group.add(pin);
+
+  return group;
+}
+
+// ── 组装场景 ──
+const collar = createCollarBand();
+collar.rotation.x = Math.PI / 8;
+scene.add(collar);
+
+const mainModule = createMainModule();
+mainModule.position.set(0, -0.05, 2.0);
+mainModule.rotation.x = Math.PI / 8;
+scene.add(mainModule);
+
+const buckle1 = createBuckle();
+buckle1.position.set(0, 0, -2.1);
+buckle1.rotation.x = Math.PI / 8;
+scene.add(buckle1);
+
+// ── 粒子光晕 ──
+const particleGeo = new THREE.BufferGeometry();
+const pCount = 200;
+const pPositions = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++) {
+  pPositions[i * 3]     = (Math.random() - 0.5) * 8;
+  pPositions[i * 3 + 1] = (Math.random() - 0.5) * 8;
+  pPositions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+}
+particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+const particleMat = new THREE.PointsMaterial({
+  color: 0xA78BFA, size: 0.04, transparent: true, opacity: 0.5
+});
+scene.add(new THREE.Points(particleGeo, particleMat));
+
+// ── 控制状态 ──
+let isRotating = true;
+let isExploded = false;
+let isWireframe = false;
+let isXray = false;
+let isDragging = false;
+let prevMouse = { x: 0, y: 0 };
+let autoRotateY = 0;
+let targetRotY = 0;
+let targetRotX = 0;
+let currentRotY = 0;
+let currentRotX = 0;
+const group3D = new THREE.Group();
+group3D.add(collar);
+group3D.add(mainModule);
+group3D.add(buckle1);
+scene.add(group3D);
+
+// ── 鼠标交互 ──
+canvas.addEventListener('mousedown', e => { isDragging = true; prevMouse = { x: e.clientX, y: e.clientY }; isRotating = false; document.getElementById('btn-rotate').classList.remove('active'); });
+canvas.addEventListener('mouseup', () => { isDragging = false; });
+canvas.addEventListener('mousemove', e => {
+  if (!isDragging) return;
+  const dx = e.clientX - prevMouse.x;
+  const dy = e.clientY - prevMouse.y;
+  targetRotY += dx * 0.012;
+  targetRotX += dy * 0.008;
+  targetRotX = Math.max(-0.8, Math.min(0.8, targetRotX));
+  prevMouse = { x: e.clientX, y: e.clientY };
+});
+canvas.addEventListener('wheel', e => {
+  camera.position.z += e.deltaY * 0.005;
+  camera.position.z = Math.max(2.5, Math.min(9, camera.position.z));
+});
+
+// 触摸支持
+canvas.addEventListener('touchstart', e => { isDragging = true; prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY }; isRotating = false; });
+canvas.addEventListener('touchend', () => isDragging = false);
+canvas.addEventListener('touchmove', e => {
+  if (!isDragging) return;
+  const dx = e.touches[0].clientX - prevMouse.x;
+  const dy = e.touches[0].clientY - prevMouse.y;
+  targetRotY += dx * 0.012;
+  prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  e.preventDefault();
+}, { passive: false });
+
+// ── 模式函数 ──
+function setMode(mode) {
+  if (mode === 'rotate') { isRotating = true; document.getElementById('btn-rotate').classList.add('active'); }
+}
+let explodeOffset = 0;
+function toggleExplode() {
+  isExploded = !isExploded;
+  document.getElementById('btn-explode').classList.toggle('active', isExploded);
+}
+function toggleWireframe() {
+  isWireframe = !isWireframe;
+  document.getElementById('btn-wire').classList.toggle('active', isWireframe);
+  scene.traverse(obj => {
+    if (obj.isMesh && !obj.userData.isInternal) obj.material.wireframe = isWireframe;
+  });
+}
+function toggleXray() {
+  isXray = !isXray;
+  document.getElementById('btn-xray').classList.toggle('active', isXray);
+  scene.traverse(obj => {
+    if (obj.isMesh) {
+      obj.material.transparent = isXray ? true : (obj.material === glassMat);
+      if (isXray) obj.material.opacity = obj.userData.isInternal ? 1.0 : 0.35;
+      else obj.material.opacity = obj.material === glassMat ? 0.85 : 1.0;
+    }
+  });
+}
+
+// ── 动画循环 ──
+let time = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  time += 0.016;
+
+  if (isRotating) {
+    autoRotateY += 0.008;
+    group3D.rotation.y = autoRotateY;
+  } else {
+    currentRotY += (targetRotY - currentRotY) * 0.1;
+    currentRotX += (targetRotX - currentRotX) * 0.1;
+    group3D.rotation.y = currentRotY;
+    group3D.rotation.x = currentRotX;
+  }
+
+  // 爆炸图动画
+  const explodeTarget = isExploded ? 1 : 0;
+  explodeOffset += (explodeTarget - explodeOffset) * 0.08;
+  mainModule.position.z = 2.0 + explodeOffset * 1.5;
+  mainModule.position.y = -0.05 + explodeOffset * 0.8;
+  buckle1.position.z = -2.1 - explodeOffset * 1.2;
+  collar.position.y = -explodeOffset * 0.5;
+
+  // LED 脉冲
+  pointLight1.intensity = 2.5 + Math.sin(time * 3) * 0.8;
+  ledGreen.emissiveIntensity = 0.6 + Math.sin(time * 4) * 0.3;
+  ledBlue.emissiveIntensity = 0.4 + Math.cos(time * 3.5) * 0.25;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+});
+
+// ══════════════════════════════════════════════
+//  功能代码库
+// ══════════════════════════════════════════════
+const codeMap = {
+  gps: `<span class="cm">// ═══════════════════════════════════════════════
+// GPS + 北斗双模定位模块  ·  智宠星 SDK v3.2
+// ═══════════════════════════════════════════════</span>
+
+<span class="kw">import</span> { GPSReceiver, BDSReceiver, FusionEngine } <span class="kw">from</span> <span class="str">'@zcs/positioning'</span>;
+<span class="kw">import</span> { ElectronicFence, AlertService } <span class="kw">from</span> <span class="str">'@zcs/security'</span>;
+
+<span class="kw">class</span> <span class="cls">DualModePositioner</span> {
+  <span class="kw">private</span> gps = <span class="kw">new</span> <span class="cls">GPSReceiver</span>({ updateHz: <span class="num">1</span> });
+  <span class="kw">private</span> bds = <span class="kw">new</span> <span class="cls">BDSReceiver</span>({ channels: <span class="num">12</span> });
+  <span class="kw">private</span> fusion = <span class="kw">new</span> <span class="cls">FusionEngine</span>({ algorithm: <span class="str">'WLS'</span> });
+  <span class="kw">private</span> fence?: <span class="cls">ElectronicFence</span>;
+
+  <span class="cm">/** 初始化双模定位 */</span>
+  <span class="kw">async</span> <span class="fn">init</span>(fenceConfig?: FenceConfig): Promise&lt;void&gt; {
+    <span class="kw">await</span> Promise.all([<span class="kw">this</span>.gps.<span class="fn">start</span>(), <span class="kw">this</span>.bds.<span class="fn">start</span>()]);
+    <span class="kw">if</span> (fenceConfig) {
+      <span class="kw">this</span>.fence = <span class="kw">new</span> <span class="cls">ElectronicFence</span>(fenceConfig);
+      <span class="kw">this</span>.fence.<span class="fn">on</span>(<span class="str">'breach'</span>, <span class="kw">this</span>.<span class="fn">onFenceBreach</span>.bind(<span class="kw">this</span>));
+    }
+    console.<span class="fn">log</span>(<span class="str">'✓ 双模定位已启动'</span>);
+  }
+
+  <span class="cm">/** 获取融合后精确坐标 · 误差 &lt; 3m */</span>
+  <span class="kw">async</span> <span class="fn">getPosition</span>(): Promise&lt;Position&gt; {
+    <span class="kw">const</span> [gpsData, bdsData] = <span class="kw">await</span> Promise.all([
+      <span class="kw">this</span>.gps.<span class="fn">read</span>(),
+      <span class="kw">this</span>.bds.<span class="fn">read</span>()
+    ]);
+    <span class="kw">const</span> fused = <span class="kw">this</span>.fusion.<span class="fn">fuse</span>(gpsData, bdsData);
+    <span class="kw">if</span> (<span class="kw">this</span>.fence) <span class="kw">this</span>.fence.<span class="fn">check</span>(fused);
+    <span class="kw">return</span> {
+      lat: fused.latitude,
+      lng: fused.longitude,
+      accuracy: fused.hdop * <span class="num">2.5</span>,       <span class="cm">// 精度 (m)</span>
+      speed: fused.groundSpeed,
+      timestamp: Date.<span class="fn">now</span>()
+    };
+  }
+
+  <span class="cm">/** 开始实时追踪 */</span>
+  <span class="fn">startTracking</span>(callback: (pos: Position) => void, intervalMs = <span class="num">5000</span>): void {
+    setInterval(<span class="kw">async</span> () => {
+      <span class="kw">const</span> pos = <span class="kw">await</span> <span class="kw">this</span>.<span class="fn">getPosition</span>();
+      <span class="fn">callback</span>(pos);
+    }, intervalMs);
+  }
+
+  <span class="kw">private</span> <span class="fn">onFenceBreach</span>(event: BreachEvent): void {
+    AlertService.<span class="fn">push</span>({
+      type: <span class="str">'FENCE_BREACH'</span>,
+      message: <span class="str">\`⚠️ 毛孩子离开安全区域！距离围栏边界 \${event.distance}m\`</span>,
+      position: event.position,
+      severity: <span class="str">'HIGH'</span>
+    });
+  }
+}
+
+<span class="cm">// 使用示例</span>
+<span class="kw">const</span> positioner = <span class="kw">new</span> <span class="cls">DualModePositioner</span>();
+<span class="kw">await</span> positioner.<span class="fn">init</span>({
+  center: { lat: <span class="num">31.2304</span>, lng: <span class="num">121.4737</span> },
+  radius: <span class="num">500</span>  <span class="cm">// 500m 电子围栏</span>
+});
+positioner.<span class="fn">startTracking</span>(pos => {
+  console.<span class="fn">log</span>(<span class="str">\`📍 [\${pos.lat.toFixed(6)}, \${pos.lng.toFixed(6)}] 精度:\${pos.accuracy}m\`</span>);
+});`,
+
+  health: `<span class="cm">// ═══════════════════════════════════════════════
+// 全天健康监测模块  ·  智宠星 SDK v3.2
+// ═══════════════════════════════════════════════</span>
+
+<span class="kw">import</span> { HeartRateSensor, TempSensor, AccelSensor } <span class="kw">from</span> <span class="str">'@zcs/sensors'</span>;
+<span class="kw">import</span> { HealthAI, AlertLevel } <span class="kw">from</span> <span class="str">'@zcs/ai'</span>;
+
+<span class="kw">interface</span> <span class="cls">HealthSnapshot</span> {
+  heartRate: <span class="kw">number</span>;    <span class="cm">// bpm</span>
+  temperature: <span class="kw">number</span>;  <span class="cm">// °C</span>
+  activity: <span class="kw">string</span>;     <span class="cm">// 'sleep'|'rest'|'walk'|'run'</span>
+  steps: <span class="kw">number</span>;
+  sleepScore: <span class="kw">number</span>;   <span class="cm">// 0-100</span>
+  timestamp: <span class="kw">number</span>;
+}
+
+<span class="kw">class</span> <span class="cls">HealthMonitor</span> {
+  <span class="kw">private</span> hr = <span class="kw">new</span> <span class="cls">HeartRateSensor</span>();
+  <span class="kw">private</span> temp = <span class="kw">new</span> <span class="cls">TempSensor</span>();
+  <span class="kw">private</span> accel = <span class="kw">new</span> <span class="cls">AccelSensor</span>();
+  <span class="kw">private</span> ai = <span class="kw">new</span> <span class="cls">HealthAI</span>({ model: <span class="str">'pet-health-v2'</span> });
+  <span class="kw">private</span> baseline?: HealthBaseline;
+
+  <span class="cm">/** 采集完整健康快照 */</span>
+  <span class="kw">async</span> <span class="fn">snapshot</span>(): Promise&lt;HealthSnapshot&gt; {
+    <span class="kw">const</span> [hrVal, tempVal, motion] = <span class="kw">await</span> Promise.all([
+      <span class="kw">this</span>.hr.<span class="fn">read</span>(),
+      <span class="kw">this</span>.temp.<span class="fn">readCore</span>(),
+      <span class="kw">this</span>.accel.<span class="fn">getMotionState</span>()
+    ]);
+    <span class="kw">const</span> snap: HealthSnapshot = {
+      heartRate: hrVal.bpm,
+      temperature: tempVal.celsius,
+      activity: motion.state,
+      steps: motion.stepCount,
+      sleepScore: motion.sleepQuality,
+      timestamp: Date.<span class="fn">now</span>()
+    };
+    <span class="kw">await</span> <span class="kw">this</span>.<span class="fn">analyzeWithAI</span>(snap);
+    <span class="kw">return</span> snap;
+  }
+
+  <span class="cm">/** AI 分析 · 异常预警 */</span>
+  <span class="kw">private</span> <span class="kw">async</span> <span class="fn">analyzeWithAI</span>(data: HealthSnapshot): Promise&lt;void&gt; {
+    <span class="kw">if</span> (!<span class="kw">this</span>.baseline) {
+      <span class="kw">this</span>.baseline = <span class="kw">await</span> <span class="kw">this</span>.ai.<span class="fn">buildBaseline</span>(data);
+      <span class="kw">return</span>;
+    }
+    <span class="kw">const</span> risk = <span class="kw">this</span>.ai.<span class="fn">assess</span>(data, <span class="kw">this</span>.baseline);
+    <span class="kw">if</span> (risk.level !== AlertLevel.NORMAL) {
+      <span class="kw">this</span>.<span class="fn">sendAlert</span>(risk);
+    }
+  }
+
+  <span class="kw">private</span> <span class="fn">sendAlert</span>(risk: RiskAssessment): void {
+    <span class="kw">const</span> messages = {
+      [AlertLevel.WARN]:  <span class="str">\`⚠️ 心率偏高: \${risk.value}bpm (基线:\${risk.baseline})\`</span>,
+      [AlertLevel.CRIT]:  <span class="str">\`🚨 体温异常: \${risk.value}°C - 建议立即就医\`</span>,
+      [AlertLevel.INFO]:  <span class="str">\`ℹ️ 今日运动量不足，建议增加活动\`</span>
+    };
+    console.<span class="fn">warn</span>(messages[risk.level]);
+  }
+
+  <span class="cm">/** 生成日报 */</span>
+  <span class="kw">async</span> <span class="fn">generateDailyReport</span>(petName: string): Promise&lt;DailyReport&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.ai.<span class="fn">summarize</span>({ petName, date: <span class="kw">new</span> Date(), data: history });
+  }
+}`,
+
+  ai: `<span class="cm">// ═══════════════════════════════════════════════
+// AI 宠物语言翻译引擎  ·  通义千问大模型驱动
+// ═══════════════════════════════════════════════</span>
+
+<span class="kw">import</span> { AudioCapture, NoiseFilter } <span class="kw">from</span> <span class="str">'@zcs/audio'</span>;
+<span class="kw">import</span> { QwenPetModel, EmotionAnalyzer } <span class="kw">from</span> <span class="str">'@zcs/ai'</span>;
+
+<span class="kw">interface</span> <span class="cls">TranslationResult</span> {
+  emotion: string;       <span class="cm">// 主情绪</span>
+  confidence: number;   <span class="cm">// 准确度 0-1</span>
+  text: string;         <span class="cm">// 翻译文本</span>
+  intensity: string;    <span class="cm">// 'mild'|'moderate'|'strong'</span>
+  suggestions: string[]; <span class="cm">// 互动建议</span>
+  audioHash: string;
+}
+
+<span class="kw">class</span> <span class="cls">PetLanguageTranslator</span> {
+  <span class="kw">private</span> model = <span class="kw">new</span> <span class="cls">QwenPetModel</span>({
+    version: <span class="str">'qwen-pet-v3'</span>,
+    sampleBase: <span class="num">5_000_000</span>,  <span class="cm">// 500万样本</span>
+    lang: <span class="str">'zh-CN'</span>
+  });
+  <span class="kw">private</span> mic = <span class="kw">new</span> <span class="cls">AudioCapture</span>({ sampleRate: <span class="num">48000</span>, channels: <span class="num">2</span> });
+  <span class="kw">private</span> emotion = <span class="kw">new</span> <span class="cls">EmotionAnalyzer</span>();
+
+  <span class="cm">/** 实时监听并翻译 */</span>
+  <span class="kw">async</span> <span class="fn">listenAndTranslate</span>(
+    onResult: (r: TranslationResult) => void
+  ): Promise&lt;void&gt; {
+    <span class="kw">this</span>.mic.<span class="fn">start</span>();
+    <span class="kw">this</span>.mic.<span class="fn">on</span>(<span class="str">'sound'</span>, <span class="kw">async</span> (buffer: AudioBuffer) => {
+      <span class="kw">const</span> clean = NoiseFilter.<span class="fn">process</span>(buffer);
+      <span class="kw">if</span> (!<span class="kw">this</span>.<span class="fn">isPetSound</span>(clean)) <span class="kw">return</span>;
+      <span class="kw">const</span> result = <span class="kw">await</span> <span class="kw">this</span>.<span class="fn">translate</span>(clean);
+      <span class="fn">onResult</span>(result);
+    });
+  }
+
+  <span class="cm">/** 单次翻译（&lt;1秒响应）*/</span>
+  <span class="kw">async</span> <span class="fn">translate</span>(audio: AudioBuffer): Promise&lt;TranslationResult&gt; {
+    <span class="kw">const</span> t0 = Date.<span class="fn">now</span>();
+    <span class="kw">const</span> features = <span class="kw">await</span> <span class="kw">this</span>.model.<span class="fn">extractFeatures</span>(audio);
+    <span class="kw">const</span> [nlp, emo] = <span class="kw">await</span> Promise.all([
+      <span class="kw">this</span>.model.<span class="fn">decode</span>(features),
+      <span class="kw">this</span>.emotion.<span class="fn">analyze</span>(features)
+    ]);
+    console.<span class="fn">log</span>(<span class="str">\`🤖 翻译耗时: \${Date.now() - t0}ms\`</span>);
+    <span class="kw">return</span> {
+      emotion: emo.primary,        <span class="cm">// '好奇' | '饥饿' | '开心' ...</span>
+      confidence: nlp.confidence,  <span class="cm">// 0.85 = 85%</span>
+      text: nlp.translation,       <span class="cm">// '我想出去玩！'</span>
+      intensity: emo.intensity,
+      suggestions: nlp.ownerTips,
+      audioHash: features.hash
+    };
+  }
+
+  <span class="kw">private</span> <span class="fn">isPetSound</span>(buf: AudioBuffer): boolean {
+    <span class="kw">const</span> freq = FFT.<span class="fn">analyze</span>(buf);
+    <span class="kw">return</span> freq.dominant >= <span class="num">200</span> && freq.dominant <= <span class="num">4000</span>;
+  }
+}
+
+<span class="cm">// 演示</span>
+<span class="kw">const</span> translator = <span class="kw">new</span> <span class="cls">PetLanguageTranslator</span>();
+translator.<span class="fn">listenAndTranslate</span>(result => {
+  console.<span class="fn">log</span>(<span class="str">\`🐾 [\${result.emotion}] \${result.text} (置信度:\${(result.confidence*100).toFixed(0)}%)\`</span>);
+  console.<span class="fn">log</span>(<span class="str">\`💡 建议: \${result.suggestions.join(' · ')}\`</span>);
+});`,
+
+  camera: `<span class="cm">// ═══════════════════════════════════════════════
+// 宠物视角拍照模块  ·  智宠星 SDK v3.2
+// ═══════════════════════════════════════════════</span>
+
+<span class="kw">import</span> { Camera, ImageProcessor, CloudStorage } <span class="kw">from</span> <span class="str">'@zcs/camera'</span>;
+<span class="kw">import</span> { PetAesthetics } <span class="kw">from</span> <span class="str">'@zcs/ai'</span>;
+
+<span class="kw">class</span> <span class="cls">PetCamera</span> {
+  <span class="kw">private</span> cam = <span class="kw">new</span> <span class="cls">Camera</span>({
+    fov: <span class="num">140</span>,          <span class="cm">// 超广角 140°</span>
+    resolution: <span class="str">'4K'</span>,
+    fps: <span class="num">30</span>
+  });
+  <span class="kw">private</span> cloud = <span class="kw">new</span> <span class="cls">CloudStorage</span>({ provider: <span class="str">'zcs-cloud'</span> });
+  <span class="kw">private</span> ai = <span class="kw">new</span> <span class="cls">PetAesthetics</span>();
+
+  <span class="cm">/** 远程触发拍照（APP下发指令）*/</span>
+  <span class="kw">async</span> <span class="fn">captureRemote</span>(options: CaptureOptions = {}): Promise&lt;PhotoResult&gt; {
+    console.<span class="fn">log</span>(<span class="str">'📸 远程拍照触发中...'</span>);
+    <span class="kw">const</span> raw = <span class="kw">await</span> <span class="kw">this</span>.cam.<span class="fn">capture</span>();
+
+    <span class="cm">// AI 画质增强</span>
+    <span class="kw">const</span> enhanced = options.enhance !== false
+      ? <span class="kw">await</span> ImageProcessor.<span class="fn">enhance</span>(raw, {
+          hdr: <span class="kw">true</span>, deblur: <span class="kw">true</span>, denoise: <span class="kw">true</span>
+        })
+      : raw;
+
+    <span class="cm">// 宠物美化滤镜</span>
+    <span class="kw">const</span> filtered = options.filter
+      ? <span class="kw">await</span> <span class="kw">this</span>.ai.<span class="fn">applyFilter</span>(enhanced, options.filter)
+      : enhanced;
+
+    <span class="cm">// 上传云端</span>
+    <span class="kw">const</span> url = <span class="kw">await</span> <span class="kw">this</span>.cloud.<span class="fn">upload</span>(filtered, {
+      path: <span class="str">\`pets/\${Date.now()}.jpg\`</span>,
+      thumbnail: <span class="kw">true</span>
+    });
+
+    <span class="kw">return</span> { url, thumbnailUrl: url + <span class="str">'?thumb'</span>, size: filtered.size, timestamp: Date.<span class="fn">now</span>() };
+  }
+
+  <span class="cm">/** 延时摄影（自动记录宠物日常）*/</span>
+  <span class="fn">startTimelapse</span>(intervalMin = <span class="num">30</span>): void {
+    setInterval(() => <span class="kw">this</span>.<span class="fn">captureRemote</span>({ enhance: <span class="kw">true</span> }), intervalMin * <span class="num">60000</span>);
+    console.<span class="fn">log</span>(<span class="str">\`⏱ 延时摄影已启动，每 \${intervalMin} 分钟拍摄一次\`</span>);
+  }
+}`,
+
+  satellite: `<span class="cm">// ═══════════════════════════════════════════════
+// LEO 卫星通信模块  ·  智宠星 SDK v3.2
+// ═══════════════════════════════════════════════</span>
+
+<span class="kw">import</span> { SatelliteModem, LEONetwork } <span class="kw">from</span> <span class="str">'@zcs/satellite'</span>;
+<span class="kw">import</span> { VoiceCodec, EncryptionLayer } <span class="kw">from</span> <span class="str">'@zcs/comm'</span>;
+
+<span class="kw">class</span> <span class="cls">SatelliteComm</span> {
+  <span class="kw">private</span> modem = <span class="kw">new</span> <span class="cls">SatelliteModem</span>({ band: <span class="str">'Ku'</span>, antenna: <span class="str">'phased-array'</span> });
+  <span class="kw">private</span> network = <span class="kw">new</span> <span class="cls">LEONetwork</span>({ constellation: <span class="str">'multi'</span>, minElevation: <span class="num">25</span> });
+  <span class="kw">private</span> codec = <span class="kw">new</span> <span class="cls">VoiceCodec</span>({ codec: <span class="str">'OPUS'</span>, bitrate: <span class="num">16000</span> });
+  <span class="kw">private</span> enc = <span class="kw">new</span> <span class="cls">EncryptionLayer</span>({ algo: <span class="str">'AES-256-GCM'</span> });
+  <span class="kw">private</span> connected = false;
+
+  <span class="cm">/** 建立卫星链路 */</span>
+  <span class="kw">async</span> <span class="fn">connect</span>(): Promise&lt;ConnectionInfo&gt; {
+    console.<span class="fn">log</span>(<span class="str">'🛰️ 正在搜索可见卫星...'</span>);
+    <span class="kw">const</span> sats = <span class="kw">await</span> <span class="kw">this</span>.network.<span class="fn">findVisible</span>();
+    console.<span class="fn">log</span>(<span class="str">\`  发现 \${sats.length} 颗可用卫星\`</span>);
+
+    <span class="kw">const</span> best = sats.<span class="fn">sort</span>((a, b) => b.snr - a.snr)[<span class="num">0</span>];
+    <span class="kw">await</span> <span class="kw">this</span>.modem.<span class="fn">lock</span>(best);
+    <span class="kw">this</span>.connected = <span class="kw">true</span>;
+
+    <span class="kw">return</span> {
+      satelliteId: best.id,
+      elevation: best.elevation,
+      snr: best.snr,
+      latency: best.latency,  <span class="cm">// ~20-40ms (LEO)</span>
+      downlink: best.downlinkBw
+    };
+  }
+
+  <span class="cm">/** 发起卫星语音通话 */</span>
+  <span class="kw">async</span> <span class="fn">call</span>(targetNumber: string): Promise&lt;CallSession&gt; {
+    <span class="kw">if</span> (!<span class="kw">this</span>.connected) <span class="kw">await</span> <span class="kw">this</span>.<span class="fn">connect</span>();
+    <span class="kw">const</span> session = <span class="kw">await</span> <span class="kw">this</span>.network.<span class="fn">dialSIP</span>(targetNumber);
+    <span class="kw">const</span> encrypted = <span class="kw">this</span>.enc.<span class="fn">wrap</span>(session);
+    <span class="kw">const</span> call = <span class="kw">this</span>.codec.<span class="fn">connect</span>(encrypted);
+    console.<span class="fn">log</span>(<span class="str">\`📞 已接通: \${targetNumber} (via 卫星)\`</span>);
+    <span class="kw">return</span> call;
+  }
+
+  <span class="cm">/** 发送紧急SOS */</span>
+  <span class="kw">async</span> <span class="fn">sendSOS</span>(position: Position, message?: string): Promise&lt;void&gt; {
+    <span class="kw">await</span> <span class="kw">this</span>.network.<span class="fn">broadcastSOS</span>({
+      position, message: message ?? <span class="str">'宠物走失，请求协助'</span>,
+      priority: <span class="str">'EMERGENCY'</span>
+    });
+    console.<span class="fn">log</span>(<span class="str">'🆘 SOS 已通过卫星广播'</span>);
+  }
+}`,
+
+  app: `<span class="cm">// ═══════════════════════════════════════════════
+// 智宠星 APP SDK  ·  iOS / Android 统一接口
+// ═══════════════════════════════════════════════</span>
+
+<span class="kw">import</span> ZhiChongXing <span class="kw">from</span> <span class="str">'@zcs/app-sdk'</span>;
+
+<span class="cm">// ─── 初始化 SDK ───</span>
+<span class="kw">const</span> zcs = <span class="kw">new</span> ZhiChongXing({
+  appKey: <span class="str">'YOUR_APP_KEY'</span>,
+  env: <span class="str">'production'</span>,
+  region: <span class="str">'cn-shanghai'</span>
+});
+<span class="kw">await</span> zcs.<span class="fn">init</span>();
+
+<span class="cm">// ─── 蓝牙配对设备 ───</span>
+<span class="kw">const</span> device = <span class="kw">await</span> zcs.bluetooth.<span class="fn">scan</span>({ timeout: <span class="num">15000</span> });
+<span class="kw">await</span> device.<span class="fn">pair</span>({ pin: <span class="str">'auto'</span> });
+console.<span class="fn">log</span>(<span class="str">\`✓ 已连接设备: \${device.name} (v\${device.firmware})\`</span>);
+
+<span class="cm">// ─── 宠物档案管理 ───</span>
+<span class="kw">await</span> zcs.pets.<span class="fn">create</span>({
+  name: <span class="str">'球球'</span>, species: <span class="str">'cat'</span>, breed: <span class="str">'布偶'</span>,
+  birthday: <span class="str">'2023-03-15'</span>, weight: <span class="num">4.2</span>,
+  deviceId: device.id
+});
+
+<span class="cm">// ─── 实时数据订阅 ───</span>
+zcs.realtime.<span class="fn">subscribe</span>(<span class="str">'ball-ball'</span>, {
+  <span class="fn">onLocation</span>(pos) {
+    <span class="fn">updateMapMarker</span>(pos.lat, pos.lng);
+  },
+  <span class="fn">onHealth</span>(data) {
+    <span class="fn">updateHealthWidget</span>(data);
+  },
+  <span class="fn">onTranslation</span>(result) {
+    <span class="fn">showNotification</span>(<span class="str">\`🐾 球球说: \${result.text}\`</span>);
+  }
+});
+
+<span class="cm">// ─── 推送通知设置 ───</span>
+zcs.notifications.<span class="fn">configure</span>({
+  fenceBreach: { enabled: <span class="kw">true</span>, sound: <span class="str">'urgent'</span> },
+  healthAlert:  { enabled: <span class="kw">true</span>, sound: <span class="str">'bell'</span> },
+  dailyReport:  { enabled: <span class="kw">true</span>, time: <span class="str">'20:00'</span> }
+});
+
+<span class="cm">// ─── 健康日报生成 ───</span>
+<span class="kw">const</span> report = <span class="kw">await</span> zcs.health.<span class="fn">getDailyReport</span>(<span class="str">'ball-ball'</span>);
+console.<span class="fn">log</span>(<span class="str">'📊 今日报告:'</span>, report.summary);
+
+<span class="cm">// ─── 多宠物切换 ───</span>
+<span class="kw">const</span> pets = <span class="kw">await</span> zcs.pets.<span class="fn">list</span>();
+pets.<span class="fn">forEach</span>(p => console.<span class="fn">log</span>(<span class="str">\`  🐾 \${p.name} — \${p.status}\`</span>));`
+};
+
+function showCode(key) {
+  document.querySelectorAll('.code-tab').forEach((t, i) => {
+    const keys = ['gps','health','ai','camera','satellite','app'];
+    t.classList.toggle('active', keys[i] === key);
+  });
+  document.getElementById('code-display').innerHTML = codeMap[key];
+}
+showCode('gps');
+
+function copyCode() {
+  const text = document.getElementById('code-display').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '已复制 ✓';
+    setTimeout(() => btn.textContent = '复制代码', 2000);
+  });
+}
+
+// ══════════════════════════════════════════════
+//  终端演示系统
+// ══════════════════════════════════════════════
+const terminalBody = document.getElementById('terminal-body');
+
+function addLine(text, cls = 'term-output', delay = 0) {
+  return new Promise(resolve => setTimeout(() => {
+    const div = document.createElement('div');
+    div.className = cls;
+    div.innerHTML = text;
+    const cursor = terminalBody.querySelector('.term-cursor');
+    if (cursor) cursor.parentElement.remove();
+    terminalBody.appendChild(div);
+    terminalBody.scrollTop = terminalBody.scrollHeight;
+    resolve();
+  }, delay));
+}
+
+function addPrompt(cmd) {
+  const div = document.createElement('div');
+  div.className = 'term-line';
+  div.innerHTML = `<span class="term-prompt">$</span><span class="term-cmd"> ${cmd}</span>`;
+  terminalBody.appendChild(div);
+  terminalBody.scrollTop = terminalBody.scrollHeight;
+}
+
+const demoScripts = {
+  gps: async () => {
+    addPrompt('zcs locate --dual-mode --realtime');
+    await addLine('  初始化 GPS + 北斗双模接收机...', 'term-output', 200);
+    await addLine('  ✓ GPS 模块就绪 (12/12 卫星锁定)', 'term-success', 600);
+    await addLine('  ✓ 北斗 BDS 就绪 (8/8 卫星锁定)', 'term-success', 900);
+    await addLine('  运行加权最小二乘融合算法...', 'term-output', 1200);
+    await addLine('  📍 纬度:  31.230416°N', 'term-output', 1700);
+    await addLine('  📍 经度: 121.473701°E', 'term-output', 1900);
+    await addLine('  📍 精度: 2.3m  速度: 0.8km/h', 'term-output', 2100);
+    await addLine('  🛡 电子围栏: 安全区域内 (距边界 287m)', 'term-success', 2400);
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    div.innerHTML = '<span class="term-prompt">$</span><span class="term-cmd"> </span><span class="term-cursor"></span>';
+    terminalBody.appendChild(div);
+  },
+  health: async () => {
+    addPrompt('zcs health --snapshot --ai-analyze');
+    await addLine('  读取传感器阵列...', 'term-output', 200);
+    await addLine('  ✓ 心率传感器: 89 bpm  [正常]', 'term-success', 700);
+    await addLine('  ✓ 体温传感器: 38.7°C  [正常]', 'term-success', 1000);
+    await addLine('  ✓ 加速度计: 活动中 (小跑)', 'term-success', 1300);
+    await addLine('  ✓ 今日步数: 4,382 步', 'term-output', 1600);
+    await addLine('  AI 分析健康基线...', 'term-output', 2000);
+    await addLine('  📊 健康评分: 92/100  状态良好', 'term-success', 2500);
+    await addLine('  💡 建议: 今日运动充足，晚间可适当补充水分', 'term-output', 2800);
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    div.innerHTML = '<span class="term-prompt">$</span><span class="term-cmd"> </span><span class="term-cursor"></span>';
+    terminalBody.appendChild(div);
+  },
+  translate: async () => {
+    addPrompt('zcs translate --listen --model=qwen-pet-v3');
+    await addLine('  加载通义千问宠物语言模型...', 'term-output', 200);
+    await addLine('  ✓ 模型就绪 (500万样本训练)', 'term-success', 800);
+    await addLine('  🎙 正在监听麦克风...', 'term-output', 1100);
+    await addLine('  检测到宠物发声 (频率: 847Hz)', 'term-warn', 1800);
+    await addLine('  运行声纹特征提取...', 'term-output', 2100);
+    await addLine('  🤖 耗时: 0.73秒', 'term-output', 2600);
+    await addLine('  情绪: 好奇 (置信度: 88%)', 'term-success', 2900);
+    await addLine('  翻译: "外面有什么声音？我想出去看看！"', 'term-success', 3100);
+    await addLine('  💡 建议: 可以带它出门散散步', 'term-output', 3400);
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    div.innerHTML = '<span class="term-prompt">$</span><span class="term-cmd"> </span><span class="term-cursor"></span>';
+    terminalBody.appendChild(div);
+  },
+  camera: async () => {
+    addPrompt('zcs camera --capture --enhance --upload=cloud');
+    await addLine('  初始化超广角摄像头 (140° FOV)...', 'term-output', 200);
+    await addLine('  ✓ 摄像头就绪 4K@30fps', 'term-success', 700);
+    await addLine('  📸 拍摄中...', 'term-output', 1000);
+    await addLine('  AI 画质增强: HDR + 降噪 + 防抖', 'term-output', 1500);
+    await addLine('  ✓ 图像增强完成', 'term-success', 2200);
+    await addLine('  上传至云端...', 'term-output', 2500);
+    await addLine('  ✓ 云端URL: https://cdn.zcs.ai/pets/20260401/img_4k.jpg', 'term-success', 3200);
+    await addLine('  📱 已推送到您的手机相册', 'term-success', 3500);
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    div.innerHTML = '<span class="term-prompt">$</span><span class="term-cmd"> </span><span class="term-cursor"></span>';
+    terminalBody.appendChild(div);
+  },
+  satellite: async () => {
+    addPrompt('zcs satellite --connect --test-link');
+    await addLine('  激活 LEO 卫星调制解调器...', 'term-output', 200);
+    await addLine('  扫描可见卫星星座...', 'term-output', 600);
+    await addLine('  发现 7 颗可用 LEO 卫星', 'term-success', 1400);
+    await addLine('  最优卫星: SAT-337 仰角 62° SNR: 18.4dB', 'term-output', 1800);
+    await addLine('  ✓ 卫星链路建立成功', 'term-success', 2500);
+    await addLine('  延迟: 28ms  下行带宽: 12Mbps', 'term-output', 2800);
+    await addLine('  🛰 全球无盲区覆盖: 已激活', 'term-success', 3100);
+    await addLine('  📞 双向通话: 就绪  加密: AES-256-GCM', 'term-success', 3400);
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    div.innerHTML = '<span class="term-prompt">$</span><span class="term-cmd"> </span><span class="term-cursor"></span>';
+    terminalBody.appendChild(div);
+  }
+};
+
+let demoRunning = false;
+async function runDemo(key) {
+  if (demoRunning) return;
+  demoRunning = true;
+  document.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('running'));
+  event.currentTarget.classList.add('running');
+  await demoScripts[key]();
+  demoRunning = false;
+  event.currentTarget.classList.remove('running');
+}
+</script>
+</body>
+</html>
